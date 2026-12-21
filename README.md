@@ -21,7 +21,7 @@
 | `data/official-domains.json` | 공식 도메인 화이트리스트 112개 (별칭 포함) |
 | `db/schema.sql` | Supabase에 만든 `public.ai_invites` 테이블 정의 (RLS 활성, 서버 키 전용) |
 | `build.py` + `content/` | 정적 페이지 생성기와 가이드·정책 콘텐츠 원본 |
-| `assets/` | `style.css` · `app.js` · `favicon.svg` |
+| `assets/` | `style.css` · `app.js` · `favicon.svg` — v2.0 3D·글래스·벤토 디자인 시스템 (옵시디언 다크 기본 + 라이트 토글, 오로라 캔버스, 3D 플로팅 쇼케이스, 스포트라이트 카드) |
 | `ads.txt` `robots.txt` `sitemap.xml` `404.html` | AdSense·검색·오류 페이지 |
 
 ## 5단계 서버 검증 (`POST /api/verify`)
@@ -58,6 +58,7 @@ export SUPABASE_URL=... SUPABASE_SECRET_KEY=...
 node _dev/local_server.js          # http://127.0.0.1:4173
 python3 _dev/test_api.py           # API 통합 테스트 36건
 python3 _dev/qa_local.py           # Playwright QA + screenshots/shots_local
+python3 _dev/qa_v2.py [BASE] shots_v2   # v2.0 디자인 QA + 스크린샷 8종 이상 (데스크톱 1280x720 · 모바일 390x844)
 ```
 
 ## 배포

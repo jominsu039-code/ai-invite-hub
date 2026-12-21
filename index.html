@@ -14,8 +14,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="google-adsense-account" content="ca-pub-9322237054308441">
-<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#050608">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -28,7 +27,7 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/" aria-label="초대장 허브 홈"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--ink)"/><path d="M9.4 16.6l4.3 4.3 9-9.4" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="7.5" r="3.2" fill="#059669"/></svg><span class="brand__name">초대장 허브</span><span class="brand__sub">AI Agent Invite Hub</span></a>
+    <a class="brand" href="/" aria-label="초대장 허브 홈"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset=".55" stop-color="#4F8BFF"/><stop offset="1" stop-color="#3EE0C4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#brg)"/><rect x="2.5" y="2.5" width="27" height="27" rx="8.5" fill="none" stroke="rgba(255,255,255,.38)"/><path d="M9.4 16.4l4.3 4.3 9-9.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.4" cy="7.6" r="3" fill="#06101F" stroke="#3EE0C4" stroke-width="1.6"/></svg><span class="brand__name">초대장 허브</span><span class="brand__sub">AI Agent Invite Hub</span></a>
     <nav class="nav" aria-label="주요 메뉴"><a href="/#agents">에이전트</a><a href="/#board">초대장</a><a href="/guides/">가이드</a><a href="/methodology/">검증 기준</a></nav>
     <div class="hdr__tools">
       <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="다크 모드로 전환"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 019.8 4 8.4 8.4 0 1020 14.2z"/></svg></button>
@@ -37,61 +36,127 @@
   </div>
 </header>
 <main id="main">
-<section class="hero">
-  <div class="wrap">
-    <div class="hero__top">
-      <span class="kicker"><span class="dot"></span>AI AGENT INVITE HUB</span>
-      <span class="hero__date">기준 2026. 12. 21 · 105개 에이전트 수록</span>
-    </div>
-    <h1>초대장 링크는,<br><span class="accent">검증된 것만.</span></h1>
-    <p class="hero__sub">실제 출시된 AI 에이전트 <b>105종</b>을 공식 도메인과 함께 정리했습니다. 초대장 링크를 붙여넣으면 <b>5단계 실시간 검증</b>을 거쳐, 서버가 직접 열어 확인한 것만 게시판에 올라갑니다.</p>
+<section class="hero" id="top">
+  <canvas class="hero__aurora" id="auroraCanvas" aria-hidden="true"></canvas>
+  <div class="hero__dots" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="wrap hero__wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <div class="hero__head">
+          <span class="kicker"><span class="dot"></span>AI AGENT INVITE HUB<span class="kicker__sep"></span><span class="kicker__meta">기준 2026. 12. 21 · 105개 수록</span></span>
+          <h1>초대장 링크는,<br><span class="accent">검증된 것만.</span></h1>
+          <p class="hero__sub">실제 출시된 AI 에이전트 <b>105종</b>을 공식 도메인과 함께 정리했습니다. 초대장 링크를 붙여넣으면 <b>5단계 실시간 검증</b>을 거쳐, 서버가 직접 열어 확인한 것만 게시판에 올라갑니다.</p>
+        </div>
 
-    <div class="verify" id="verify">
-      <div class="verify__head">
-        <span class="verify__title"><span class="dot"></span>실시간 링크 검증</span>
-        <span class="verify__ep">POST /api/verify · timeout 6s</span>
-      </div>
-      <form class="verify__form" id="verifyForm" novalidate>
-        <div class="verify__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg><label class="sr-only" for="verifyInput">초대장 링크 주소</label><input class="verify__input" id="verifyInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... 초대장 링크를 붙여넣으세요" aria-describedby="verifyHint"></div>
-        <button class="btn btn--accent" id="verifyBtn" type="submit">5단계 검증</button>
-      </form>
-      <div class="verify__foot" id="verifyHint">
-        <span>빠른 예시</span>
-        <button type="button" class="chip-btn" data-example="https://manus.im">https://manus.im</button>
-        <button type="button" class="chip-btn" data-example="https://clickapp.io">https://clickapp.io</button>
-        <button type="button" class="chip-btn" data-example="https://bit.ly/invite-example">차단 예시 · bit.ly</button>
-        <span class="verify__note">https 필수 · SSRF 차단 · 리디렉션 최대 5회</span>
-      </div>
-      <div class="verify__panel" id="verifyPanel" aria-live="polite">
-        <ol class="steps" id="verifySteps"></ol>
-        <div class="verdict" id="verdict">
-          <div class="verdict__top">
-            <div>
-              <div class="verdict__badge"><span class="dot"></span><span id="verdictBadge"></span></div>
-              <p class="verdict__msg" id="verdictMsg"></p>
-            </div>
-            <span class="verdict__code mono" id="verdictCode"></span>
+        <div class="verify" id="verify">
+          <div class="verify__head">
+            <span class="verify__title"><span class="dot"></span>실시간 링크 검증</span>
+            <span class="verify__ep">POST /api/verify · timeout 6s</span>
           </div>
-          <dl class="verdict__meta">
-            <div class="vmeta"><dt>최종 도메인</dt><dd class="mono" id="vFinalDomain">—</dd></div>
-            <div class="vmeta"><dt>HTTP 상태</dt><dd class="mono" id="vStatus">—</dd></div>
-            <div class="vmeta"><dt>페이지 제목</dt><dd id="vTitle">—</dd></div>
-            <div class="vmeta"><dt>공식 도메인 대조</dt><dd id="vOfficial">—</dd></div>
-          </dl>
-          <div class="verdict__actions">
-            <button type="button" class="btn btn--primary btn--sm" id="verdictRegister" hidden>이 링크로 초대장 등록</button>
-            <a class="btn btn--sm" id="verdictOpen" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>사이트 열기 ↗</a>
-            <span class="verdict__code mono" id="vTime" style="border:0;padding:0;margin-left:auto"></span>
+          <form class="verify__form" id="verifyForm" novalidate>
+            <div class="verify__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg><label class="sr-only" for="verifyInput">초대장 링크 주소</label><input class="verify__input" id="verifyInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... 초대장 링크를 붙여넣으세요" aria-describedby="verifyHint"></div>
+            <button class="btn btn--accent" id="verifyBtn" type="submit">5단계 검증</button>
+          </form>
+          <div class="verify__foot" id="verifyHint">
+            <span>빠른 예시</span>
+            <button type="button" class="chip-btn" data-example="https://manus.im">https://manus.im</button>
+            <button type="button" class="chip-btn" data-example="https://clickapp.io">https://clickapp.io</button>
+            <button type="button" class="chip-btn" data-example="https://bit.ly/invite-example">차단 예시 · bit.ly</button>
+            <span class="verify__note">https 필수 · SSRF 차단 · 리디렉션 최대 5회</span>
+          </div>
+          <div class="verify__panel" id="verifyPanel" aria-live="polite">
+            <ol class="steps" id="verifySteps"></ol>
+            <div class="verdict" id="verdict">
+              <div class="verdict__top">
+                <div>
+                  <div class="verdict__badge"><span class="dot"></span><span id="verdictBadge"></span></div>
+                  <p class="verdict__msg" id="verdictMsg"></p>
+                </div>
+                <span class="verdict__code mono" id="verdictCode"></span>
+              </div>
+              <dl class="verdict__meta">
+                <div class="vmeta"><dt>최종 도메인</dt><dd class="mono" id="vFinalDomain">—</dd></div>
+                <div class="vmeta"><dt>HTTP 상태</dt><dd class="mono" id="vStatus">—</dd></div>
+                <div class="vmeta"><dt>페이지 제목</dt><dd id="vTitle">—</dd></div>
+                <div class="vmeta"><dt>공식 도메인 대조</dt><dd id="vOfficial">—</dd></div>
+              </dl>
+              <div class="verdict__actions">
+                <button type="button" class="btn btn--primary btn--sm" id="verdictRegister" hidden>이 링크로 초대장 등록</button>
+                <a class="btn btn--sm" id="verdictOpen" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>사이트 열기 ↗</a>
+                <span class="verdict__code mono" id="vTime" style="border:0;padding:0;margin-left:auto"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__showcase" aria-hidden="true">
+        <div class="stage" id="stage">
+          <div class="stage__halo"></div>
+          <div class="stage__tilt" id="stageTilt">
+            <div class="orbit" id="orbit">
+              <span class="orbit__path orbit__path--a"></span>
+              <span class="orbit__path orbit__path--b"></span>
+              <div class="orbit__core">
+                <span class="core__ring"></span>
+                <span class="core__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l7.2 3v5.7c0 4.4-2.9 7.8-7.2 9.7-4.3-1.9-7.2-5.3-7.2-9.7V5.6l7.2-3z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/></svg><b>VERIFIED</b><small>5-STAGE · LIVE</small></span>
+              </div>
+              <div class="ocard" data-i="0"><span class="orb m5"><span>P</span></span><span class="ocard__txt"><b>Pickle</b><small>pickle.com</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div><div class="ocard" data-i="1"><span class="orb m2"><span>M</span></span><span class="ocard__txt"><b>Manus</b><small>manus.im</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div><div class="ocard ocard--mid" data-i="2"><span class="orb m4"><span>P</span></span><span class="ocard__txt"><b>Perplexity Comet</b><small>perplexity.ai</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div><div class="ocard ocard--mid" data-i="3"><span class="orb m3"><span>C</span></span><span class="ocard__txt"><b>클릭 (Click)</b><small>clickapp.io</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div><div class="ocard" data-i="4"><span class="orb m1"><span>C</span></span><span class="ocard__txt"><b>Cursor</b><small>cursor.com</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div><div class="ocard" data-i="5"><span class="orb m4"><span>D</span></span><span class="ocard__txt"><b>Devin</b><small>devin.ai</small></span><span class="ocard__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg></span></div>
+            </div>
+            <span class="stage__chip stage__chip--a">HTTP 200</span>
+            <span class="stage__chip stage__chip--b">official: true</span>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="metrics">
-      <div class="metric"><div class="metric__label">수록 에이전트</div><div class="metric__value" id="statAgents">105</div></div>
-      <div class="metric"><div class="metric__label">공식 도메인</div><div class="metric__value" id="statDomains">112</div></div>
-      <div class="metric"><div class="metric__label">실시간 확인 초대장</div><div class="metric__value" id="statInvites">0</div></div>
-      <div class="metric"><div class="metric__label">자동 검증 단계</div><div class="metric__value">5<small>단계</small></div></div>
+<section class="bento-sec" id="overview" aria-label="서비스 현황">
+  <div class="wrap">
+    <div class="bento-head">
+      <span class="kicker kicker--accent">PLATFORM · AT A GLANCE</span>
+      <span class="bento-head__note">실시간 상태 · 2026. 12. 21</span>
+    </div>
+    <div class="bento">
+      <a class="bx b-catalog" href="#agents" data-spot>
+        <div class="bx__top"><span class="bx__k">CATALOG · 105 AGENTS</span><span class="bx__arrow" aria-hidden="true">↗</span></div>
+        <div class="bx__big"><span class="num">105</span><span class="unit">종</span></div>
+        <h3 class="bx__t">출시된 AI 에이전트 전수 카탈로그</h3>
+        <p class="bx__d">공식 도메인을 하나씩 직접 열어 확인했습니다. 네 갈래 카테고리와 검색으로 좁혀 보세요.</p>
+        <div class="catbars" aria-hidden="true"><div class="catbar"><span class="catbar__l">범용·브라우저</span><span class="catbar__track"><i style="--w:73%"></i></span><span class="catbar__n">22</span></div><div class="catbar"><span class="catbar__l">코딩·앱빌더</span><span class="catbar__track"><i style="--w:77%"></i></span><span class="catbar__n">23</span></div><div class="catbar"><span class="catbar__l">업무·리서치·자동화</span><span class="catbar__track"><i style="--w:100%"></i></span><span class="catbar__n">30</span></div><div class="catbar"><span class="catbar__l">디자인·영상·음악</span><span class="catbar__track"><i style="--w:100%"></i></span><span class="catbar__n">30</span></div></div>
+      </a>
+      <div class="bx b-pipe" data-spot>
+        <div class="bx__top"><span class="bx__k">VERIFY PIPELINE</span><span class="b-pipe__tag"><span class="dot"></span>LIVE</span></div>
+        <h3 class="bx__t">5단계 서버 검증 파이프라인</h3>
+        <p class="bx__d">링크가 게시되기 전에 서버가 다섯 단계를 차례로 확인합니다. 하나라도 걸리면 등록되지 않습니다.</p>
+        <ol class="pipe" aria-label="검증 5단계"><li class="pipe__n" style="--i:0"><i>01</i><b>HTTPS</b><small>형식·프로토콜</small></li><li class="pipe__n" style="--i:1"><i>02</i><b>SSRF</b><small>사설 IP 차단</small></li><li class="pipe__n" style="--i:2"><i>03</i><b>단축 차단</b><small>39종 URL</small></li><li class="pipe__n" style="--i:3"><i>04</i><b>200 OK</b><small>실제 접속 6초</small></li><li class="pipe__n" style="--i:4"><i>05</i><b>공식 도메인</b><small>화이트리스트 112</small></li></ol>
+      </div>
+      <div class="bx b-wl" data-spot>
+        <div class="bx__top"><span class="bx__k">WHITELIST</span></div>
+        <div class="bx__big sm"><span class="num">112</span><span class="unit">개</span></div>
+        <h3 class="bx__t">공식 도메인 화이트리스트</h3>
+        <p class="bx__d">별칭까지 포함해 최종 도착 도메인을 대조합니다.</p>
+      </div>
+      <div class="bx b-db" id="dbTile" data-spot>
+        <div class="bx__top"><span class="bx__k">LIVE DB</span></div>
+        <div class="dbstat"><span class="pulse" aria-hidden="true"></span><span class="dbstat__t" id="dbStatus">연결 확인 중…</span></div>
+        <div class="dbstat__n"><b id="statInvites">0</b><span>확인된 초대장 게시 중</span></div>
+        <p class="dbstat__s">Supabase · public.ai_invites</p>
+      </div>
+      <div class="bx b-block" data-spot>
+        <div class="bx__top"><span class="bx__k">BLOCKED</span></div>
+        <div class="bx__big sm"><span class="num">39</span><span class="unit">종</span></div>
+        <h3 class="bx__t">단축 URL 자동 차단</h3>
+        <p class="bx__d">bit.ly · tinyurl · t.co 등은 최종 목적지를 추적할 수 없어 막습니다.</p>
+      </div>
+      <div class="bx b-guides" data-spot>
+        <div class="bx__top"><span class="bx__k">GUIDES · 7편</span><a class="bx__arrow" href="/guides/" aria-label="가이드 전체 보기">↗</a></div>
+        <h3 class="bx__t" style="margin-top:14px">읽어 두면 덜 헤매는 가이드</h3>
+        <ul class="b-guides__list"><li><a href="/guides/verify-invite-link-safely/"><span>AI 에이전트 초대장 링크, 누르기 전에 확인할 일곱 가지</span></a></li><li><a href="/guides/browser-agent-vs-coding-agent/"><span>브라우저 에이전트와 코딩 에이전트는 무엇이 다른가</span></a></li></ul>
+        <a class="b-guides__more" href="/guides/">가이드 전체 보기 →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -104,18 +169,18 @@
         <h2>출시된 AI 에이전트 전수 카탈로그</h2>
         <p class="desc">공식 도메인을 하나씩 직접 열어 확인한 105종입니다. 카테고리와 검색으로 좁혀 보고, 카드의 ‘초대장 등록’으로 링크를 바로 올릴 수 있습니다.</p>
       </div>
-      <div class="sec-head__side">
-        <div class="viewtoggle" role="group" aria-label="보기 방식">
-          <button type="button" data-view-btn="grid" aria-pressed="true" aria-label="그리드 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
-          <button type="button" data-view-btn="list" aria-pressed="false" aria-label="리스트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
-        </div>
-      </div>
     </div>
     <div class="toolbar">
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr-only" for="catalogSearch">에이전트 검색</label><input id="catalogSearch" type="search" placeholder="이름 · 도메인 · 기능 검색" autocomplete="off"><kbd>/</kbd></div>
-      <div class="tabs" role="tablist" aria-label="카테고리"><button class="tab" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span class="n">105</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="general">범용·브라우저 <span class="n">22</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="coding">코딩·앱빌더 <span class="n">23</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="work">업무·리서치·자동화 <span class="n">30</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="creative">디자인·영상·음악 <span class="n">30</span></button></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr-only" for="catalogSearch">에이전트 검색</label><input id="catalogSearch" type="search" placeholder="이름 · 도메인 · 기능 검색" autocomplete="off"><kbd>⌘K</kbd></div>
+      <div class="viewtoggle" role="group" aria-label="보기 방식">
+        <button type="button" data-view-btn="grid" aria-pressed="true" aria-label="그리드 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+        <button type="button" data-view-btn="list" aria-pressed="false" aria-label="리스트 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+      </div>
     </div>
-    <div class="resultbar"><span><b id="catalogCount">105</b>개 표시 중</span><span>공식 도메인 기준 · 2026. 12. 21 확인</span></div>
+    <div class="filterbar">
+      <div class="tabs" role="tablist" aria-label="카테고리"><span class="tabs__pill" aria-hidden="true"></span><button class="tab" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span class="n">105</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="general">범용·브라우저 <span class="n">22</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="coding">코딩·앱빌더 <span class="n">23</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="work">업무·리서치·자동화 <span class="n">30</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-cat="creative">디자인·영상·음악 <span class="n">30</span></button></div>
+      <div class="resultbar"><span><b id="catalogCount">105</b>개 표시 중</span><span class="resultbar__sub">공식 도메인 기준 · 2026. 12. 21 확인</span></div>
+    </div>
     <div class="catalog" id="catalog" data-view="grid">
       <ul class="catalog__list">
 <li class="acard" data-id="pickle" data-cat="general" data-search="pickle 피클 pickle.com 전화·예약·주문을 대신 끝내는 개인 ai 에이전트 범용·브라우저 무료 초대제 초대 링크는 앱이나 공식 홈페이지에서 발급된 것만 쓰세요.">
@@ -794,10 +859,14 @@
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta__in">
-    <div><h2>초대장 링크가 있나요?</h2><p>5단계 검증을 통과하면 바로 게시판에 올라갑니다. 단축 URL이나 사설 주소로 향하는 링크는 등록되지 않습니다.</p></div>
-    <button class="btn btn--primary" type="button" data-open-register>링크 등록하기</button>
+<section class="cta-sec" aria-label="초대장 등록">
+  <div class="wrap">
+    <div class="cta">
+      <div class="cta__in">
+        <div><h2>초대장 링크가 있나요?</h2><p>5단계 검증을 통과하면 바로 게시판에 올라갑니다. 단축 URL이나 사설 주소로 향하는 링크는 등록되지 않습니다.</p></div>
+        <button class="btn btn--primary" type="button" data-open-register>링크 등록하기</button>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -826,7 +895,7 @@
   <div class="wrap">
     <div class="ftr__grid">
       <div class="ftr__about">
-        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--ink)"/><path d="M9.4 16.6l4.3 4.3 9-9.4" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="7.5" r="3.2" fill="#059669"/></svg><span class="brand__name">초대장 허브</span></a>
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset=".55" stop-color="#4F8BFF"/><stop offset="1" stop-color="#3EE0C4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#brg)"/><rect x="2.5" y="2.5" width="27" height="27" rx="8.5" fill="none" stroke="rgba(255,255,255,.38)"/><path d="M9.4 16.4l4.3 4.3 9-9.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.4" cy="7.6" r="3" fill="#06101F" stroke="#3EE0C4" stroke-width="1.6"/></svg><span class="brand__name">초대장 허브</span></a>
         <p>실제 출시된 AI 에이전트를 공식 도메인과 함께 정리하고, 서버가 직접 열어 확인한 초대장 링크만 게시하는 독립 디렉터리입니다. 회원가입도, 결제도 없습니다.</p>
       </div>
       <div>

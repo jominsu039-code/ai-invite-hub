@@ -37,7 +37,7 @@ def initial(s):
 
 
 # ------------------------------------------------------------------ shell
-LOGO_SVG = """<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--ink)"/><path d="M9.4 16.6l4.3 4.3 9-9.4" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="7.5" r="3.2" fill="#059669"/></svg>"""
+LOGO_SVG = """<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB0FF"/><stop offset=".55" stop-color="#4F8BFF"/><stop offset="1" stop-color="#3EE0C4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#brg)"/><rect x="2.5" y="2.5" width="27" height="27" rx="8.5" fill="none" stroke="rgba(255,255,255,.38)"/><path d="M9.4 16.4l4.3 4.3 9-9.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.4" cy="7.6" r="3" fill="#06101F" stroke="#3EE0C4" stroke-width="1.6"/></svg>"""
 
 ICON_SUN = """<svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>"""
 ICON_MOON = """<svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 019.8 4 8.4 8.4 0 1020 14.2z"/></svg>"""
@@ -134,8 +134,7 @@ def head(title, desc, canonical, jsonld=None, extra=""):
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="google-adsense-account" content="{ADS_PUB}">
-<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#050608">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -160,6 +159,8 @@ ICON_GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 ICON_LIST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>'
 ICON_INBOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2.5-7h11L20 13v5a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18v-5z"/><path d="M4 13h4.5l1.2 2.2h4.6L15.5 13H20"/></svg>'
 ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+ICON_CHECK_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg>'
+ICON_CORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l7.2 3v5.7c0 4.4-2.9 7.8-7.2 9.7-4.3-1.9-7.2-5.3-7.2-9.7V5.6l7.2-3z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/></svg>'
 
 
 # ------------------------------------------------------------------ index
@@ -194,62 +195,151 @@ def build_index():
     for i, g in enumerate(GUIDES[:6]):
         guide_cards += f"""<a class="gcard" href="/guides/{g['slug']}/"><span class="gcard__no">{i+1:02d} · {e(g['cat'])}</span><h3 class="gcard__title">{e(g['title'])}</h3><p class="gcard__ex">{e(g['desc'])}</p><span class="gcard__meta"><span>{e(g['date'].replace('-', '.'))}</span><span>읽는 시간 {g['minutes']}분</span></span></a>"""
 
-    body = f"""<main id="main">
-<section class="hero">
-  <div class="wrap">
-    <div class="hero__top">
-      <span class="kicker"><span class="dot"></span>AI AGENT INVITE HUB</span>
-      <span class="hero__date">기준 2026. 12. 21 · {total}개 에이전트 수록</span>
-    </div>
-    <h1>초대장 링크는,<br><span class="accent">검증된 것만.</span></h1>
-    <p class="hero__sub">실제 출시된 AI 에이전트 <b>{total}종</b>을 공식 도메인과 함께 정리했습니다. 초대장 링크를 붙여넣으면 <b>5단계 실시간 검증</b>을 거쳐, 서버가 직접 열어 확인한 것만 게시판에 올라갑니다.</p>
+    # 3D 플로팅 쇼케이스 카드 (실제 수록 에이전트 — 코너 4 + 좌우 중단 2)
+    by_id = {a["id"]: a for a in AGENTS}
+    ocards = ""
+    for i, aid in enumerate(["pickle", "manus", "comet", "click", "cursor", "devin"]):
+        a = by_id.get(aid)
+        if not a:
+            continue
+        mid = " ocard--mid" if i in (2, 3) else ""
+        ocards += (f'<div class="ocard{mid}" data-i="{i}"><span class="orb m{mono_idx(a["domain"])}"><span>{e(initial(a["domain"]))}</span></span>'
+                   f'<span class="ocard__txt"><b>{e(a["name"])}</b><small>{e(a["domain"])}</small></span>'
+                   f'<span class="ocard__ok">{ICON_CHECK_SM}</span></div>')
 
-    <div class="verify" id="verify">
-      <div class="verify__head">
-        <span class="verify__title"><span class="dot"></span>실시간 링크 검증</span>
-        <span class="verify__ep">POST /api/verify · timeout 6s</span>
-      </div>
-      <form class="verify__form" id="verifyForm" novalidate>
-        <div class="verify__field">{ICON_LINK}<label class="sr-only" for="verifyInput">초대장 링크 주소</label><input class="verify__input" id="verifyInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... 초대장 링크를 붙여넣으세요" aria-describedby="verifyHint"></div>
-        <button class="btn btn--accent" id="verifyBtn" type="submit">5단계 검증</button>
-      </form>
-      <div class="verify__foot" id="verifyHint">
-        <span>빠른 예시</span>
-        <button type="button" class="chip-btn" data-example="https://manus.im">https://manus.im</button>
-        <button type="button" class="chip-btn" data-example="https://clickapp.io">https://clickapp.io</button>
-        <button type="button" class="chip-btn" data-example="https://bit.ly/invite-example">차단 예시 · bit.ly</button>
-        <span class="verify__note">https 필수 · SSRF 차단 · 리디렉션 최대 5회</span>
-      </div>
-      <div class="verify__panel" id="verifyPanel" aria-live="polite">
-        <ol class="steps" id="verifySteps"></ol>
-        <div class="verdict" id="verdict">
-          <div class="verdict__top">
-            <div>
-              <div class="verdict__badge"><span class="dot"></span><span id="verdictBadge"></span></div>
-              <p class="verdict__msg" id="verdictMsg"></p>
-            </div>
-            <span class="verdict__code mono" id="verdictCode"></span>
+    # 벤토 — 카테고리 미니 바 차트 · 5단계 파이프라인
+    maxc = max(counts.values()) or 1
+    catbars = ""
+    for c in CAT_ORDER:
+        w = max(10, round(counts[c] / maxc * 100))
+        catbars += (f'<div class="catbar"><span class="catbar__l">{e(CAT_LABELS[c])}</span>'
+                    f'<span class="catbar__track"><i style="--w:{w}%"></i></span><span class="catbar__n">{counts[c]}</span></div>')
+    pipe_items = [("01", "HTTPS", "형식·프로토콜"), ("02", "SSRF", "사설 IP 차단"), ("03", "단축 차단", "39종 URL"), ("04", "200 OK", "실제 접속 6초"), ("05", "공식 도메인", "화이트리스트 112")]
+    pipe_html = "".join(f'<li class="pipe__n" style="--i:{i}"><i>{no}</i><b>{lab}</b><small>{sub}</small></li>' for i, (no, lab, sub) in enumerate(pipe_items))
+    g0, g1 = GUIDES[0], GUIDES[1]
+
+    body = f"""<main id="main">
+<section class="hero" id="top">
+  <canvas class="hero__aurora" id="auroraCanvas" aria-hidden="true"></canvas>
+  <div class="hero__dots" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="wrap hero__wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <div class="hero__head">
+          <span class="kicker"><span class="dot"></span>AI AGENT INVITE HUB<span class="kicker__sep"></span><span class="kicker__meta">기준 2026. 12. 21 · {total}개 수록</span></span>
+          <h1>초대장 링크는,<br><span class="accent">검증된 것만.</span></h1>
+          <p class="hero__sub">실제 출시된 AI 에이전트 <b>{total}종</b>을 공식 도메인과 함께 정리했습니다. 초대장 링크를 붙여넣으면 <b>5단계 실시간 검증</b>을 거쳐, 서버가 직접 열어 확인한 것만 게시판에 올라갑니다.</p>
+        </div>
+
+        <div class="verify" id="verify">
+          <div class="verify__head">
+            <span class="verify__title"><span class="dot"></span>실시간 링크 검증</span>
+            <span class="verify__ep">POST /api/verify · timeout 6s</span>
           </div>
-          <dl class="verdict__meta">
-            <div class="vmeta"><dt>최종 도메인</dt><dd class="mono" id="vFinalDomain">—</dd></div>
-            <div class="vmeta"><dt>HTTP 상태</dt><dd class="mono" id="vStatus">—</dd></div>
-            <div class="vmeta"><dt>페이지 제목</dt><dd id="vTitle">—</dd></div>
-            <div class="vmeta"><dt>공식 도메인 대조</dt><dd id="vOfficial">—</dd></div>
-          </dl>
-          <div class="verdict__actions">
-            <button type="button" class="btn btn--primary btn--sm" id="verdictRegister" hidden>이 링크로 초대장 등록</button>
-            <a class="btn btn--sm" id="verdictOpen" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>사이트 열기 ↗</a>
-            <span class="verdict__code mono" id="vTime" style="border:0;padding:0;margin-left:auto"></span>
+          <form class="verify__form" id="verifyForm" novalidate>
+            <div class="verify__field">{ICON_LINK}<label class="sr-only" for="verifyInput">초대장 링크 주소</label><input class="verify__input" id="verifyInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://... 초대장 링크를 붙여넣으세요" aria-describedby="verifyHint"></div>
+            <button class="btn btn--accent" id="verifyBtn" type="submit">5단계 검증</button>
+          </form>
+          <div class="verify__foot" id="verifyHint">
+            <span>빠른 예시</span>
+            <button type="button" class="chip-btn" data-example="https://manus.im">https://manus.im</button>
+            <button type="button" class="chip-btn" data-example="https://clickapp.io">https://clickapp.io</button>
+            <button type="button" class="chip-btn" data-example="https://bit.ly/invite-example">차단 예시 · bit.ly</button>
+            <span class="verify__note">https 필수 · SSRF 차단 · 리디렉션 최대 5회</span>
+          </div>
+          <div class="verify__panel" id="verifyPanel" aria-live="polite">
+            <ol class="steps" id="verifySteps"></ol>
+            <div class="verdict" id="verdict">
+              <div class="verdict__top">
+                <div>
+                  <div class="verdict__badge"><span class="dot"></span><span id="verdictBadge"></span></div>
+                  <p class="verdict__msg" id="verdictMsg"></p>
+                </div>
+                <span class="verdict__code mono" id="verdictCode"></span>
+              </div>
+              <dl class="verdict__meta">
+                <div class="vmeta"><dt>최종 도메인</dt><dd class="mono" id="vFinalDomain">—</dd></div>
+                <div class="vmeta"><dt>HTTP 상태</dt><dd class="mono" id="vStatus">—</dd></div>
+                <div class="vmeta"><dt>페이지 제목</dt><dd id="vTitle">—</dd></div>
+                <div class="vmeta"><dt>공식 도메인 대조</dt><dd id="vOfficial">—</dd></div>
+              </dl>
+              <div class="verdict__actions">
+                <button type="button" class="btn btn--primary btn--sm" id="verdictRegister" hidden>이 링크로 초대장 등록</button>
+                <a class="btn btn--sm" id="verdictOpen" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>사이트 열기 ↗</a>
+                <span class="verdict__code mono" id="vTime" style="border:0;padding:0;margin-left:auto"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__showcase" aria-hidden="true">
+        <div class="stage" id="stage">
+          <div class="stage__halo"></div>
+          <div class="stage__tilt" id="stageTilt">
+            <div class="orbit" id="orbit">
+              <span class="orbit__path orbit__path--a"></span>
+              <span class="orbit__path orbit__path--b"></span>
+              <div class="orbit__core">
+                <span class="core__ring"></span>
+                <span class="core__disc">{ICON_CORE}<b>VERIFIED</b><small>5-STAGE · LIVE</small></span>
+              </div>
+              {ocards}
+            </div>
+            <span class="stage__chip stage__chip--a">HTTP 200</span>
+            <span class="stage__chip stage__chip--b">official: true</span>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="metrics">
-      <div class="metric"><div class="metric__label">수록 에이전트</div><div class="metric__value" id="statAgents">{total}</div></div>
-      <div class="metric"><div class="metric__label">공식 도메인</div><div class="metric__value" id="statDomains">{len(WL)}</div></div>
-      <div class="metric"><div class="metric__label">실시간 확인 초대장</div><div class="metric__value" id="statInvites">0</div></div>
-      <div class="metric"><div class="metric__label">자동 검증 단계</div><div class="metric__value">5<small>단계</small></div></div>
+<section class="bento-sec" id="overview" aria-label="서비스 현황">
+  <div class="wrap">
+    <div class="bento-head">
+      <span class="kicker kicker--accent">PLATFORM · AT A GLANCE</span>
+      <span class="bento-head__note">실시간 상태 · 2026. 12. 21</span>
+    </div>
+    <div class="bento">
+      <a class="bx b-catalog" href="#agents" data-spot>
+        <div class="bx__top"><span class="bx__k">CATALOG · {total} AGENTS</span><span class="bx__arrow" aria-hidden="true">↗</span></div>
+        <div class="bx__big"><span class="num">{total}</span><span class="unit">종</span></div>
+        <h3 class="bx__t">출시된 AI 에이전트 전수 카탈로그</h3>
+        <p class="bx__d">공식 도메인을 하나씩 직접 열어 확인했습니다. 네 갈래 카테고리와 검색으로 좁혀 보세요.</p>
+        <div class="catbars" aria-hidden="true">{catbars}</div>
+      </a>
+      <div class="bx b-pipe" data-spot>
+        <div class="bx__top"><span class="bx__k">VERIFY PIPELINE</span><span class="b-pipe__tag"><span class="dot"></span>LIVE</span></div>
+        <h3 class="bx__t">5단계 서버 검증 파이프라인</h3>
+        <p class="bx__d">링크가 게시되기 전에 서버가 다섯 단계를 차례로 확인합니다. 하나라도 걸리면 등록되지 않습니다.</p>
+        <ol class="pipe" aria-label="검증 5단계">{pipe_html}</ol>
+      </div>
+      <div class="bx b-wl" data-spot>
+        <div class="bx__top"><span class="bx__k">WHITELIST</span></div>
+        <div class="bx__big sm"><span class="num">{len(WL)}</span><span class="unit">개</span></div>
+        <h3 class="bx__t">공식 도메인 화이트리스트</h3>
+        <p class="bx__d">별칭까지 포함해 최종 도착 도메인을 대조합니다.</p>
+      </div>
+      <div class="bx b-db" id="dbTile" data-spot>
+        <div class="bx__top"><span class="bx__k">LIVE DB</span></div>
+        <div class="dbstat"><span class="pulse" aria-hidden="true"></span><span class="dbstat__t" id="dbStatus">연결 확인 중…</span></div>
+        <div class="dbstat__n"><b id="statInvites">0</b><span>확인된 초대장 게시 중</span></div>
+        <p class="dbstat__s">Supabase · public.ai_invites</p>
+      </div>
+      <div class="bx b-block" data-spot>
+        <div class="bx__top"><span class="bx__k">BLOCKED</span></div>
+        <div class="bx__big sm"><span class="num">39</span><span class="unit">종</span></div>
+        <h3 class="bx__t">단축 URL 자동 차단</h3>
+        <p class="bx__d">bit.ly · tinyurl · t.co 등은 최종 목적지를 추적할 수 없어 막습니다.</p>
+      </div>
+      <div class="bx b-guides" data-spot>
+        <div class="bx__top"><span class="bx__k">GUIDES · {len(GUIDES)}편</span><a class="bx__arrow" href="/guides/" aria-label="가이드 전체 보기">↗</a></div>
+        <h3 class="bx__t" style="margin-top:14px">읽어 두면 덜 헤매는 가이드</h3>
+        <ul class="b-guides__list"><li><a href="/guides/{g0['slug']}/"><span>{e(g0['title'])}</span></a></li><li><a href="/guides/{g1['slug']}/"><span>{e(g1['title'])}</span></a></li></ul>
+        <a class="b-guides__more" href="/guides/">가이드 전체 보기 →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -262,18 +352,18 @@ def build_index():
         <h2>출시된 AI 에이전트 전수 카탈로그</h2>
         <p class="desc">공식 도메인을 하나씩 직접 열어 확인한 {total}종입니다. 카테고리와 검색으로 좁혀 보고, 카드의 ‘초대장 등록’으로 링크를 바로 올릴 수 있습니다.</p>
       </div>
-      <div class="sec-head__side">
-        <div class="viewtoggle" role="group" aria-label="보기 방식">
-          <button type="button" data-view-btn="grid" aria-pressed="true" aria-label="그리드 보기">{ICON_GRID}</button>
-          <button type="button" data-view-btn="list" aria-pressed="false" aria-label="리스트 보기">{ICON_LIST}</button>
-        </div>
-      </div>
     </div>
     <div class="toolbar">
-      <div class="search">{ICON_SEARCH}<label class="sr-only" for="catalogSearch">에이전트 검색</label><input id="catalogSearch" type="search" placeholder="이름 · 도메인 · 기능 검색" autocomplete="off"><kbd>/</kbd></div>
-      <div class="tabs" role="tablist" aria-label="카테고리">{tabs}</div>
+      <div class="search">{ICON_SEARCH}<label class="sr-only" for="catalogSearch">에이전트 검색</label><input id="catalogSearch" type="search" placeholder="이름 · 도메인 · 기능 검색" autocomplete="off"><kbd>⌘K</kbd></div>
+      <div class="viewtoggle" role="group" aria-label="보기 방식">
+        <button type="button" data-view-btn="grid" aria-pressed="true" aria-label="그리드 보기">{ICON_GRID}</button>
+        <button type="button" data-view-btn="list" aria-pressed="false" aria-label="리스트 보기">{ICON_LIST}</button>
+      </div>
     </div>
-    <div class="resultbar"><span><b id="catalogCount">{total}</b>개 표시 중</span><span>공식 도메인 기준 · 2026. 12. 21 확인</span></div>
+    <div class="filterbar">
+      <div class="tabs" role="tablist" aria-label="카테고리"><span class="tabs__pill" aria-hidden="true"></span>{tabs}</div>
+      <div class="resultbar"><span><b id="catalogCount">{total}</b>개 표시 중</span><span class="resultbar__sub">공식 도메인 기준 · 2026. 12. 21 확인</span></div>
+    </div>
     <div class="catalog" id="catalog" data-view="grid">
       <ul class="catalog__list">
 {cards}
@@ -323,10 +413,14 @@ def build_index():
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta__in">
-    <div><h2>초대장 링크가 있나요?</h2><p>5단계 검증을 통과하면 바로 게시판에 올라갑니다. 단축 URL이나 사설 주소로 향하는 링크는 등록되지 않습니다.</p></div>
-    <button class="btn btn--primary" type="button" data-open-register>링크 등록하기</button>
+<section class="cta-sec" aria-label="초대장 등록">
+  <div class="wrap">
+    <div class="cta">
+      <div class="cta__in">
+        <div><h2>초대장 링크가 있나요?</h2><p>5단계 검증을 통과하면 바로 게시판에 올라갑니다. 단축 URL이나 사설 주소로 향하는 링크는 등록되지 않습니다.</p></div>
+        <button class="btn btn--primary" type="button" data-open-register>링크 등록하기</button>
+      </div>
+    </div>
   </div>
 </section>
 </main>
