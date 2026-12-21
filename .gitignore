@@ -1,3 +1,4 @@
 shots_local/
 __pycache__/
 *.pyc
+shots_live/
