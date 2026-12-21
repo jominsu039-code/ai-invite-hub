@@ -1,10 +1,5 @@
 {
   "trailingSlash": true,
-  "rewrites": [
-    { "source": "/api/verify", "destination": "/api/verify/" },
-    { "source": "/api/invites", "destination": "/api/invites/" },
-    { "source": "/api/invites/:id/action", "destination": "/api/invites/:id/action/" }
-  ],
   "headers": [
     {
       "source": "/(.*)",

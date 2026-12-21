@@ -248,7 +248,7 @@
       }
     }, 260);
 
-    fetch('/api/verify', {
+    fetch('/api/verify/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: url })
@@ -358,7 +358,7 @@
         if (!isNaN(n)) payload.remaining = Math.max(0, Math.min(99, n));
       }
       if (regSubmit) { regSubmit.disabled = true; regSubmit.textContent = '서버에서 링크를 다시 확인하는 중…'; }
-      fetch('/api/invites', {
+      fetch('/api/invites/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -483,7 +483,7 @@
     if (boardBusy) return;
     boardBusy = true;
     if (btn) btn.disabled = true;
-    fetch('/api/invites/' + encodeURIComponent(id) + '/action', {
+    fetch('/api/invites/' + encodeURIComponent(id) + '/action/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: action })
@@ -506,7 +506,7 @@
   function refreshBoard(highlightId) {
     if (!boardList) return Promise.resolve();
     if (boardLive) boardLive.classList.add('is-loading');
-    return fetch('/api/invites', { headers: { 'Accept': 'application/json' } })
+    return fetch('/api/invites/', { headers: { 'Accept': 'application/json' } })
       .then(function (res) { return res.json(); })
       .then(function (j) {
         if (j && j.ok) {

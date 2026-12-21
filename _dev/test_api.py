@@ -7,6 +7,8 @@ results = []
 
 
 def call(path, method="GET", body=None, timeout=40):
+    if path.startswith("/api/") and not path.endswith("/") and "?" not in path:
+        path = path + "/"
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(BASE + path, data=data, method=method,
                                  headers={"Content-Type": "application/json", "Accept": "application/json"})
