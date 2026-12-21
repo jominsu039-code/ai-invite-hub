@@ -200,9 +200,10 @@
     verdictEl.setAttribute('data-kind', kind);
     verdictEl.classList.add('is-open');
     try {
-      var rect = verdictEl.getBoundingClientRect();
-      if (rect.bottom > window.innerHeight - 12) {
-        verdictEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      var panel = document.getElementById('verify');
+      var prect = (panel || verdictEl).getBoundingClientRect();
+      if (prect.bottom > window.innerHeight - 8) {
+        (panel || verdictEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } catch (e) {}
     vBadge.textContent = badge;
