@@ -1,0 +1,7 @@
+{
+  "name": "ai-invite-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "초대장 허브 — AI 에이전트 초대장 허브 (정적 프론트 + Vercel Serverless 검증 API + Supabase 공용 DB)",
+  "engines": { "node": ">=20" }
+}
