@@ -3,7 +3,7 @@
 실제 출시된 AI 에이전트 105종을 공식 도메인과 함께 정리한 카탈로그와, **서버가 직접 5단계로 검증한 초대장 링크만 게시하는 실시간 게시판**입니다.
 정적 HTML/CSS/JS 프론트 + Vercel Serverless Functions(`/api/*`) + Supabase(PostgREST) 공용 DB로 동작하며, 유료 결제·유료 플랜은 0원입니다.
 
-- 라이브: <https://ai-invite-hub.vercel.app/>
+- 라이브: <https://ai-invite-hub-two.vercel.app/>
 - 저장소: <https://github.com/jominsu039-code/ai-invite-hub>
 
 ## 구성

@@ -6,7 +6,7 @@ from guides import GUIDES
 from pages import ABOUT, METHODOLOGY, PRIVACY, TERMS, CONTACT
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://ai-invite-hub.vercel.app"
+BASE = "https://ai-invite-hub-two.vercel.app"
 ADS_PUB = "ca-pub-9322237054308441"
 LAST_MOD = "2026-12-21"
 

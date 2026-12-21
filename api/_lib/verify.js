@@ -13,7 +13,7 @@ const FETCH_TIMEOUT_MS = 6000;
 const MAX_REDIRECTS = 5;
 const MAX_BYTES = 96 * 1024;
 const MAX_URL_LENGTH = 2048;
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 InviteHubBot/1.0 (+https://ai-invite-hub.vercel.app/methodology/)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 InviteHubBot/1.0 (+https://ai-invite-hub-two.vercel.app/methodology/)';
 
 // 단축 URL · 링크 모음 서비스 (호스트 또는 상위 도메인 기준으로 차단)
 const SHORTENERS = new Set([

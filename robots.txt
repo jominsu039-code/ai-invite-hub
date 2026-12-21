@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-invite-hub.vercel.app/sitemap.xml
+Sitemap: https://ai-invite-hub-two.vercel.app/sitemap.xml
